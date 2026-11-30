@@ -191,6 +191,24 @@ function inputTeks(pertanyaan: string): string {
     return jawaban;
 }
 
+// Meminta input angka bulat dalam rentang min sampai max
+function inputAngka(pertanyaan: string, min: number, max: number): number {
+    let angka: number = 0;
+    let valid: boolean = false;
+    // Ulangi terus sampai input valid
+    while (!valid) {
+        const teks: string = tanya(pertanyaan);
+        angka = Number(teks); // konversi dari string ke number
+        // Input salah jika kosong, bukan angka, bukan bilangan bulat, atau di luar rentang
+        if (teks === "" || isNaN(angka) || !Number.isInteger(angka) || angka < min || angka > max) {
+            console.log(`Input harus berupa angka bulat dari ${min} sampai ${max}!`);
+        } else {
+            valid = true;
+        }
+    }
+    return angka;
+}
+
 // Fungsi tampilan
 // Fungsi tanpa parameter dan tanpa return (void) untuk menampilkan menu utama
 function tampilkanMenu(): void {
