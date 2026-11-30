@@ -268,7 +268,22 @@ function tampilkanNota(r: Reservasi): void {
     console.log("Total Pesanan      : " + formatRupiah(rincian.totalBayar));
 }
 
+// CREATE: menambah reservasi baru
+function tambahReservasi(): void {
+    console.log("\n===== TAMBAH RESERVASI =====");
+    // Input data tamu dengan validasi
+    const namaTamu: string = inputTeks("Masukkan nama tamu: ");
+    const jumlahTamu: number = inputAngka("Masukkan jumlah tamu: ", 1, 20);
 
+    // Memilih tipe kamar sendiri
+    tampilkanPilihan("TIPE KAMAR (harga per malam)", DAFTAR_KAMAR);
+    const kodeKamar: number = inputAngka("Masukkan tipe kamar pilihan tamu (1-3): ", 1, 3);
+
+    // Memilih fasilitas hotel berdasarkan bintang
+    tampilkanPilihan("FASILITAS", DAFTAR_FASILITAS);
+    const kodeFasilitas: number = inputAngka("Masukkan fasilitas pilihan tamu (1-3): ", 1, 3);
+
+    const jumlahHari: number = inputAngka("Masukkan jumlah hari menginap: ", 1, 60);
 
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
