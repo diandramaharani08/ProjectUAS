@@ -285,6 +285,17 @@ function tambahReservasi(): void {
 
     const jumlahHari: number = inputAngka("Masukkan jumlah hari menginap: ", 1, 60);
 
+    // Memilih paket makan
+    tampilkanPilihan("PAKET MAKAN", DAFTAR_PAKET);
+    const kodePaket: number = inputAngka("Masukkan paket pilihan tamu (1-4): ", 1, 4);
+
+    // Memilih layanan tambahan
+    tampilkanPilihan("LAYANAN TAMBAHAN", DAFTAR_LAYANAN);
+    const kodeLayanan: number = inputAngka("Masukkan layanan pilihan tamu (1-3): ", 1, 3);
+
+    // Menanyakan alat elektronik
+    const bawaElektronik: boolean = inputYT("\nApakah tamu membawa alat elektronik? (Y/T): ");
+
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
 function main(): void {
