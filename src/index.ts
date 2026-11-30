@@ -321,8 +321,8 @@ function main(): void {
         const pilihan: string = tanya("Pilih menu (0-6): ");
         // Menjalankan fitur sesuai pilihan menu
         switch (pilihan) {
-            case "1":
-                console.log("Fitur tambah reservasi belum tersedia.");
+             case "1":
+                tambahReservasi();
                 break;
             case "2":
                 console.log("Fitur lihat semua reservasi belum tersedia.");
