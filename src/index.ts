@@ -296,6 +296,22 @@ function tambahReservasi(): void {
     // Menanyakan alat elektronik
     const bawaElektronik: boolean = inputYT("\nApakah tamu membawa alat elektronik? (Y/T): ");
 
+    // Memilih metode pembayaran
+    tampilkanPilihan("METODE PEMBAYARAN (biaya admin)", DAFTAR_BAYAR);
+    const kodeBayar: number = inputAngka("Masukkan metode pembayaran (1-4): ", 1, 4);
+
+    // Membuat objek reservasi baru dengan id unik
+    const baru: Reservasi = {
+        id: buatIdBaru(),
+        namaTamu, jumlahTamu, kodeKamar, kodeFasilitas, jumlahHari, kodePaket, kodeLayanan, bawaElektronik, kodeBayar,
+    };
+
+    // Menyimpan ke array memakai push
+    dataReservasi.push(baru);
+    console.log(`\nReservasi berhasil ditambahkan dengan ID ${baru.id}.`);
+    tampilkanNota(baru);
+}
+
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
 function main(): void {
