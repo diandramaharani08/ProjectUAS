@@ -28,7 +28,7 @@ Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung
 | Nama & NIM | Akun GitHub | Tugas yang Dikerjakan |
 | :--- | :--- | :--- |
 | **Diandra Maharani**<br>NIM: `263140700111007` | `@diandramaharani08` | 1. Setup repositori<br>2. Mengisi `README.md` dengan daftar anggota, akun GitHub, dan tabel pembagian tugas<br>3. Mengerjakan laporan 1.2<br>4. Melakukan percobaan *hello console* |
-| **Salwa Rezekiya Pribadi**<br>NIM: `263140701111003` | `@salwarzkiyaa` | 1. Setup `.gitignore`<br>2. Mengerjakan laporan 1.1<br>3. Melakukan percobaan *hello console* |
+| **Salwa Rezekiya Pribadi**<br>NIM: `263140701111003` | `@salwarzkiyaa` | 1. Membantu pengisian `README.md`<br>2. Mengerjakan laporan 1.1<br>3. Melakukan percobaan *hello console* |
 | **Yuvanez Arnavau Al Vannan**<br>NIM: `263140700111053` | `@yuvanezarnavau` | 1. Menentukan tema dan judul sistem<br>2. Mengerjakan laporan 3.2<br>3. Melakukan percobaan *hello console* |
 
 <<<<<<< HEAD
@@ -41,3 +41,11 @@ Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung
 | **Salwa Rezekiya Pribadi**<br>NIM: `263140701111003` | `@salwarzkiyaa` | 1. Merancang fitur kerangka menu utama<br>2. Merancang laporan 3.1<br>3. Mengambil screenshot terminal<br>4. Memperbarui `README.md` |
 | **Yuvanez Arnavau Al Vannan**<br>NIM: `263140700111053` | `@yuvanezarnavau` | 1. Merancang fitur struktur data<br>2. Merancang laporan 2.1 dan 2.2<br>3. Membantu merancang flowchart<br>4. Memperbarui `README.md` |
 >>>>>>> a8d06c977f68637ffda34a46a5577211771048ba
+
+## Tabel Pembagian Tugas Progress 3 (30 November 2026)
+
+| Nama & NIM | Akun GitHub | Tugas yang Dikerjakan |
+|---|---|---|
+| *Diandra Maharani*<br>NIM: 263140700111007 | @diandramaharani08 | 1. Merancang fitur create (tambah reservasi)<br>2. Memperbarui laporan 3.1<br>3. Mengambil screenshot terminal |
+| *Salwa Rezekiya Pribadi*<br>NIM: 263140701111003 | @salwarzkiyaa | 1. Merancang fungsi input dengan validasi<br>2. Membuat flowchart fitur create<br>3. Memperbarui laporan 3.2 |
+| *Yuvanez Arnavau Al Vannan*<br>NIM: 263140700111053 | @yuvanezarnavau | 1. Merancang fungsi pembuat ID baru<br>2. Memperbarui laporan 1.5<br>3. Memperbarui README.md |
