@@ -178,6 +178,18 @@ function hitungRincian(r: Reservasi): Rincian {
     return { tipeKamar: kamar.nama, hargaKamar, diskon, potongan, admin, totalBayar };
 }
 
+// Meminta input teks yang tidak boleh kosong (memakai do...while)
+function inputTeks(pertanyaan: string): string {
+    let jawaban: string;
+    do {
+        jawaban = tanya(pertanyaan);
+        // Tampilkan pesan jika input kosong
+        if (jawaban === "") {
+            console.log("Input tidak boleh kosong!");
+        }
+    } while (jawaban === ""); // ulangi selama input masih kosong
+    return jawaban;
+}
 
 // Fungsi tampilan
 // Fungsi tanpa parameter dan tanpa return (void) untuk menampilkan menu utama
@@ -226,6 +238,8 @@ function tampilkanNota(r: Reservasi): void {
     console.log("____________________________________");
     console.log("Total Pesanan      : " + formatRupiah(rincian.totalBayar));
 }
+
+
 
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
