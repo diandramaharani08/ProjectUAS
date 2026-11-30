@@ -178,6 +178,47 @@ function hitungRincian(r: Reservasi): Rincian {
     return { tipeKamar: kamar.nama, hargaKamar, diskon, potongan, admin, totalBayar };
 }
 
+// Meminta input teks yang tidak boleh kosong (memakai do...while)
+function inputTeks(pertanyaan: string): string {
+    let jawaban: string;
+    do {
+        jawaban = tanya(pertanyaan);
+        // Tampilkan pesan jika input kosong
+        if (jawaban === "") {
+            console.log("Input tidak boleh kosong!");
+        }
+    } while (jawaban === ""); // ulangi selama input masih kosong
+    return jawaban;
+}
+
+// Meminta input angka bulat dalam rentang min sampai max
+function inputAngka(pertanyaan: string, min: number, max: number): number {
+    let angka: number = 0;
+    let valid: boolean = false;
+    // Ulangi terus sampai input valid
+    while (!valid) {
+        const teks: string = tanya(pertanyaan);
+        angka = Number(teks); // konversi dari string ke number
+        // Input salah jika kosong, bukan angka, bukan bilangan bulat, atau di luar rentang
+        if (teks === "" || isNaN(angka) || !Number.isInteger(angka) || angka < min || angka > max) {
+            console.log(`Input harus berupa angka bulat dari ${min} sampai ${max}!`);
+        } else {
+            valid = true;
+        }
+    }
+    return angka;
+}
+
+// Meminta jawaban Y/T dan mengubahnya menjadi boolean
+function inputYT(pertanyaan: string): boolean {
+    while (true) {
+        // toUpperCase berfungsi untuk mengubah input menjadi huruf kapital
+        const jawaban: string = (tanya(pertanyaan)).toUpperCase();
+        if (jawaban === "Y") return true;
+        if (jawaban === "T") return false;
+        console.log("Jawab dengan Y atau T saja!");
+    }
+}
 
 // Fungsi tampilan
 // Fungsi tanpa parameter dan tanpa return (void) untuk menampilkan menu utama
@@ -226,6 +267,8 @@ function tampilkanNota(r: Reservasi): void {
     console.log("____________________________________");
     console.log("Total Pesanan      : " + formatRupiah(rincian.totalBayar));
 }
+
+
 
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
