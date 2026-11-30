@@ -85,6 +85,17 @@ const DAFTAR_BAYAR: Pilihan[] = [
 // Array untuk menyimpan seluruh data reservasi
 let dataReservasi: Reservasi[] = [];
 
+// Fungsi tanpa parameter yang mengembalikan ID acak 6 angka yang unik
+const buatIdBaru = (): number => {
+    let idBaru: number;
+    do {
+        // Membuat angka acak dari 100000 sampai 999999
+        idBaru = Math.floor(Math.random() * (ID_MAX - ID_MIN + 1)) + ID_MIN;
+        // Ulangi jika ID tersebut sudah dipakai reservasi lain
+    } while (dataReservasi.some((r) => r.id === idBaru));
+    return idBaru;
+};
+
 //Fungsi fungsi
 // Fungsi untuk memberi format rupiah dengan titik ribuan
 const formatRupiah = (angka: number): string => {
