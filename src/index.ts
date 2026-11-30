@@ -209,6 +209,17 @@ function inputAngka(pertanyaan: string, min: number, max: number): number {
     return angka;
 }
 
+// Meminta jawaban Y/T dan mengubahnya menjadi boolean
+function inputYT(pertanyaan: string): boolean {
+    while (true) {
+        // toUpperCase berfungsi untuk mengubah input menjadi huruf kapital
+        const jawaban: string = (tanya(pertanyaan)).toUpperCase();
+        if (jawaban === "Y") return true;
+        if (jawaban === "T") return false;
+        console.log("Jawab dengan Y atau T saja!");
+    }
+}
+
 // Fungsi tampilan
 // Fungsi tanpa parameter dan tanpa return (void) untuk menampilkan menu utama
 function tampilkanMenu(): void {
