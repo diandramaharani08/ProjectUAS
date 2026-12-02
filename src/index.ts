@@ -364,9 +364,6 @@ function lihatDetail(): void {
     }
 }
 
-
-
-
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
 function main(): void {
