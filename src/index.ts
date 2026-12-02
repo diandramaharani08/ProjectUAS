@@ -347,6 +347,18 @@ function tambahReservasi(): void {
     tampilkanNota(baru);
 }
 
+// READ: menampilkan detail satu reservasi berdasarkan id
+function lihatDetail(): void {
+    // Pesan khusus jika data masih kosong
+    if (dataReservasi.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+
+
+
+
+
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
 function main(): void {
