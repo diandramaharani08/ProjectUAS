@@ -268,6 +268,41 @@ function tampilkanNota(r: Reservasi): void {
     console.log("Total Pesanan      : " + formatRupiah(rincian.totalBayar));
 }
 
+// Fungsi void untuk menampilkan daftar reservasi dalam bentuk tabel
+function tampilkanTabel(daftar: Reservasi[]): void {
+    // Pesan khusus jika data masih kosong
+    if (daftar.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+
+    // Judul kolom tabel, padEnd untuk merapikan lebar kolom
+    console.log("\n" + "No".padEnd(4) + "ID".padEnd(8) + "Nama Tamu".padEnd(20) +
+        "Kamar".padEnd(10) + "Fasilitas".padEnd(11) + "Hari".padEnd(6) + "Total Bayar");
+    console.log("-".repeat(72));
+
+    // Menampilkan setiap data memakai perulangan for
+    for (let i = 0; i < daftar.length; i++) {
+        const r: Reservasi = daftar[i];
+        const rincian: Rincian = hitungRincian(r);
+        const fasilitas: string = cariPilihan(DAFTAR_FASILITAS, r.kodeFasilitas).nama;
+        console.log(String(i + 1).padEnd(4) + String(r.id).padEnd(8) + r.namaTamu.padEnd(20) +
+            rincian.tipeKamar.padEnd(10) + fasilitas.padEnd(11) + String(r.jumlahHari).padEnd(6) +
+            formatRupiah(rincian.totalBayar));
+    }
+
+    // Menghitung total dan rata-rata pendapatan memakai for...of
+    let totalPendapatan: number = 0;
+    for (const r of daftar) {
+        totalPendapatan += hitungRincian(r).totalBayar;
+    }
+    let rataRata: number = totalPendapatan;
+    rataRata /= daftar.length; // operator compound pembagian
+
+    console.log("-".repeat(72));
+    console.log(`Jumlah data: ${daftar.length} | Total: ${formatRupiah(totalPendapatan)} | Rata-rata: ${formatRupiah(rataRata)}`);
+}
+
 // CREATE: menambah reservasi baru
 function tambahReservasi(): void {
     console.log("\n===== TAMBAH RESERVASI =====");
@@ -312,6 +347,23 @@ function tambahReservasi(): void {
     tampilkanNota(baru);
 }
 
+// READ: menampilkan detail satu reservasi berdasarkan id
+function lihatDetail(): void {
+    // Pesan khusus jika data masih kosong
+    if (dataReservasi.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+    const id: number = inputAngka("Masukkan ID reservasi (6 angka): ", ID_MIN, ID_MAX);
+    // Mencari data berdasarkan id memakai find
+    const data: Reservasi | undefined = dataReservasi.find((r) => r.id === id);
+    if (!data) {
+        console.log(`Reservasi dengan ID ${id} tidak ditemukan.`);
+    } else {
+        tampilkanNota(data);
+    }
+}
+
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
 function main(): void {
@@ -324,11 +376,12 @@ function main(): void {
              case "1":
                 tambahReservasi();
                 break;
-            case "2":
-                console.log("Fitur lihat semua reservasi belum tersedia.");
+           case "2":
+                console.log("\n===== DAFTAR SEMUA RESERVASI =====");
+                tampilkanTabel(dataReservasi);
                 break;
             case "3":
-                console.log("Fitur lihat detail reservasi belum tersedia.");
+                lihatDetail();
                 break;
             case "4":
                 console.log("Fitur ubah reservasi belum tersedia.");
@@ -352,3 +405,4 @@ function main(): void {
 
 // Menjalankan program
 main();
+
