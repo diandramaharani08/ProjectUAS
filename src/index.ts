@@ -268,6 +268,20 @@ function tampilkanNota(r: Reservasi): void {
     console.log("Total Pesanan      : " + formatRupiah(rincian.totalBayar));
 }
 
+// Fungsi void untuk menampilkan daftar reservasi dalam bentuk tabel
+function tampilkanTabel(daftar: Reservasi[]): void {
+    // Pesan khusus jika data masih kosong
+    if (daftar.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+
+    // Judul kolom tabel, padEnd untuk merapikan lebar kolom
+    console.log("\n" + "No".padEnd(4) + "ID".padEnd(8) + "Nama Tamu".padEnd(20) +
+        "Kamar".padEnd(10) + "Fasilitas".padEnd(11) + "Hari".padEnd(6) + "Total Bayar");
+    console.log("-".repeat(72));
+
+
 // CREATE: menambah reservasi baru
 function tambahReservasi(): void {
     console.log("\n===== TAMBAH RESERVASI =====");
