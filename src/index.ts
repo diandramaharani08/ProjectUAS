@@ -376,11 +376,12 @@ function main(): void {
              case "1":
                 tambahReservasi();
                 break;
-            case "2":
-                console.log("Fitur lihat semua reservasi belum tersedia.");
+           case "2":
+                console.log("\n===== DAFTAR SEMUA RESERVASI =====");
+                tampilkanTabel(dataReservasi);
                 break;
             case "3":
-                console.log("Fitur lihat detail reservasi belum tersedia.");
+                lihatDetail();
                 break;
             case "4":
                 console.log("Fitur ubah reservasi belum tersedia.");
