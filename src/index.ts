@@ -291,6 +291,18 @@ function tampilkanTabel(daftar: Reservasi[]): void {
             formatRupiah(rincian.totalBayar));
     }
 
+    // Menghitung total dan rata-rata pendapatan memakai for...of
+    let totalPendapatan: number = 0;
+    for (const r of daftar) {
+        totalPendapatan += hitungRincian(r).totalBayar;
+    }
+    let rataRata: number = totalPendapatan;
+    rataRata /= daftar.length; // operator compound pembagian
+
+    console.log("-".repeat(72));
+    console.log(`Jumlah data: ${daftar.length} | Total: ${formatRupiah(totalPendapatan)} | Rata-rata: ${formatRupiah(rataRata)}`);
+}
+
 // CREATE: menambah reservasi baru
 function tambahReservasi(): void {
     console.log("\n===== TAMBAH RESERVASI =====");
