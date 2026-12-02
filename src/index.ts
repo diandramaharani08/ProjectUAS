@@ -347,6 +347,23 @@ function tambahReservasi(): void {
     tampilkanNota(baru);
 }
 
+// READ: menampilkan detail satu reservasi berdasarkan id
+function lihatDetail(): void {
+    // Pesan khusus jika data masih kosong
+    if (dataReservasi.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+    const id: number = inputAngka("Masukkan ID reservasi (6 angka): ", ID_MIN, ID_MAX);
+    // Mencari data berdasarkan id memakai find
+    const data: Reservasi | undefined = dataReservasi.find((r) => r.id === id);
+    if (!data) {
+        console.log(`Reservasi dengan ID ${id} tidak ditemukan.`);
+    } else {
+        tampilkanNota(data);
+    }
+}
+
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
 function main(): void {
@@ -387,3 +404,4 @@ function main(): void {
 
 // Menjalankan program
 main();
+
