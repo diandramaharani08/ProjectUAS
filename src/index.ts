@@ -354,7 +354,15 @@ function lihatDetail(): void {
         console.log("Data reservasi kosong.");
         return;
     }
-
+    const id: number = inputAngka("Masukkan ID reservasi (6 angka): ", ID_MIN, ID_MAX);
+    // Mencari data berdasarkan id memakai find
+    const data: Reservasi | undefined = dataReservasi.find((r) => r.id === id);
+    if (!data) {
+        console.log(`Reservasi dengan ID ${id} tidak ditemukan.`);
+    } else {
+        tampilkanNota(data);
+    }
+}
 
 
 
