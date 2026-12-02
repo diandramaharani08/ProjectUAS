@@ -43,6 +43,6 @@ Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung
 
 | Nama & NIM | Akun GitHub | Tugas yang Dikerjakan |
 |---|---|---|
-| *Diandra Maharani*<br>NIM: 263140700111007 | @diandramaharani08 | 1. Merancang fitur create (tambah reservasi)<br>2. Memperbarui laporan 3.1<br>3. Mengambil screenshot terminal |
-| *Salwa Rezekiya Pribadi*<br>NIM: 263140701111003 | @salwarzkiyaa | 1. Merancang fungsi input dengan validasi<br>2. Membuat flowchart fitur create<br>3. Memperbarui laporan 3.2 |
+| *Diandra Maharani*<br>NIM: 263140700111007 | @diandramaharani08 | 1. Merancang fungsi input dengan validasi<br>2. Memperbarui laporan 3.1<br>3. Mengambil screenshot terminal |
+| *Salwa Rezekiya Pribadi*<br>NIM: 263140701111003 | @salwarzkiyaa | 1. Merancang fitur create (tambah reservasi)<br>2. Membuat flowchart fitur create<br>3. Memperbarui laporan 3.2 |
 | *Yuvanez Arnavau Al Vannan*<br>NIM: 263140700111053 | @yuvanezarnavau | 1. Merancang fungsi pembuat ID baru<br>2. Memperbarui laporan 1.5<br>3. Memperbarui README.md |
