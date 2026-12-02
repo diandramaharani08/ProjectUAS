@@ -281,6 +281,15 @@ function tampilkanTabel(daftar: Reservasi[]): void {
         "Kamar".padEnd(10) + "Fasilitas".padEnd(11) + "Hari".padEnd(6) + "Total Bayar");
     console.log("-".repeat(72));
 
+    // Menampilkan setiap data memakai perulangan for
+    for (let i = 0; i < daftar.length; i++) {
+        const r: Reservasi = daftar[i];
+        const rincian: Rincian = hitungRincian(r);
+        const fasilitas: string = cariPilihan(DAFTAR_FASILITAS, r.kodeFasilitas).nama;
+        console.log(String(i + 1).padEnd(4) + String(r.id).padEnd(8) + r.namaTamu.padEnd(20) +
+            rincian.tipeKamar.padEnd(10) + fasilitas.padEnd(11) + String(r.jumlahHari).padEnd(6) +
+            formatRupiah(rincian.totalBayar));
+    }
 
 // CREATE: menambah reservasi baru
 function tambahReservasi(): void {
