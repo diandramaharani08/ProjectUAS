@@ -490,10 +490,10 @@ function main(): void {
                 lihatDetail();
                 break;
             case "4":
-                console.log("Fitur ubah reservasi belum tersedia.");
+                ubahReservasi();
                 break;
             case "5":
-                console.log("Fitur hapus reservasi belum tersedia.");
+                hapusReservasi();
                 break;
             case "6":
                 console.log("Fitur cari reservasi belum tersedia.");
