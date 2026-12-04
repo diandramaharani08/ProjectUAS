@@ -396,6 +396,23 @@ function ubahReservasi(): void {
         console.log("0. Selesai");
         pilihanUbah = inputAngka("Pilih (0-9): ", 0, 9);
         
+// Mengubah data sesuai pilihan
+        switch (pilihanUbah) {
+            case 1:
+                data.namaTamu = inputTeks("Nama tamu baru: ");
+                break;
+            case 2:
+                data.jumlahTamu = inputAngka("Jumlah tamu baru: ", 1, 20);
+                break;
+            case 3:
+                tampilkanPilihan("TIPE KAMAR (harga per malam)", DAFTAR_KAMAR);
+                data.kodeKamar = inputAngka("Tipe kamar baru (1-3): ", 1, 3);
+                break;
+            case 4:
+                tampilkanPilihan("FASILITAS", DAFTAR_FASILITAS);
+                data.kodeFasilitas = inputAngka("Fasilitas baru (1-3): ", 1, 3);
+                break;
+
         } while (pilihanUbah !== 0); // ulangi selama belum memilih selesai
 
     // Menampilkan nota terbaru setelah diubah (total dihitung ulang)
