@@ -446,7 +446,7 @@ function ubahReservasi(): void {
 // DELETE: menghapus reservasi berdasarkan id dengan konfirmasi
 function hapusReservasi(): void {
     // Pesan khusus jika data masih kosong
-    if (dataReservasi.length === 1) {
+    if (dataReservasi.length === 0) {
         console.log("Data reservasi kosong.");
         return;
     }
@@ -454,8 +454,8 @@ function hapusReservasi(): void {
 
  // Mencari posisi data di array memakai findIndex
     const indeks: number = dataReservasi.findIndex((r) => r.id === id);
-    if (indeks === 0) {
-        console.log(Reservasi dengan ID ${id} tidak ditemukan.);
+    if (indeks === -1) {
+        console.log(`Reservasi dengan ID ${id} tidak ditemukan.`);
         return;
     }
 
