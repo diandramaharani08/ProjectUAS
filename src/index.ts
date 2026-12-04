@@ -396,6 +396,47 @@ function ubahReservasi(): void {
         console.log("0. Selesai");
         pilihanUbah = inputAngka("Pilih (0-9): ", 0, 9);
         
+// Mengubah data sesuai pilihan
+        switch (pilihanUbah) {
+            case 1:
+                data.namaTamu = inputTeks("Nama tamu baru: ");
+                break;
+            case 2:
+                data.jumlahTamu = inputAngka("Jumlah tamu baru: ", 1, 20);
+                break;
+            case 3:
+                tampilkanPilihan("TIPE KAMAR (harga per malam)", DAFTAR_KAMAR);
+                data.kodeKamar = inputAngka("Tipe kamar baru (1-3): ", 1, 3);
+                break;
+            case 4:
+                tampilkanPilihan("FASILITAS", DAFTAR_FASILITAS);
+                data.kodeFasilitas = inputAngka("Fasilitas baru (1-3): ", 1, 3);
+                break;
+            case 5:
+                data.jumlahHari = inputAngka("Jumlah hari menginap baru: ", 1, 60);
+                break;
+            case 6:
+                tampilkanPilihan("PAKET MAKAN", DAFTAR_PAKET);
+                data.kodePaket = inputAngka("Paket baru (1-4): ", 1, 4);
+                break;
+            case 7:
+                tampilkanPilihan("LAYANAN TAMBAHAN", DAFTAR_LAYANAN);
+                data.kodeLayanan = inputAngka("Layanan baru (1-3): ", 1, 3);
+                break;
+            case 8:
+                data.bawaElektronik = inputYT("Membawa alat elektronik? (Y/T): ");
+                break;
+            case 9:
+                tampilkanPilihan("METODE PEMBAYARAN (biaya admin)", DAFTAR_BAYAR);
+                data.kodeBayar = inputAngka("Metode pembayaran baru (1-4): ", 1, 4);
+                break;
+            case 0:
+                console.log("Perubahan disimpan.");
+                break;
+            default: // Muncul jika pilihan tidak sesuai
+                console.log("Pilihan tidak tersedia!");
+                break;
+        }
         } while (pilihanUbah !== 0); // ulangi selama belum memilih selesai
 
     // Menampilkan nota terbaru setelah diubah (total dihitung ulang)
