@@ -43,14 +43,22 @@ Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung
 
 | Nama & NIM | Akun GitHub | Tugas yang Dikerjakan |
 |---|---|---|
-| *Diandra Maharani*<br>NIM: 263140700111007 | @diandramaharani08 | 1. Merancang fungsi input dengan validasi<br>2. Memperbarui laporan 3.1<br>3. Mengambil screenshot terminal |
-| *Salwa Rezekiya Pribadi*<br>NIM: 263140701111003 | @salwarzkiyaa | 1. Merancang fitur create (tambah reservasi)<br>2. Membuat flowchart fitur create<br>3. Memperbarui laporan 3.2 |
-| *Yuvanez Arnavau Al Vannan*<br>NIM: 263140700111053 | @yuvanezarnavau | 1. Merancang fungsi pembuat ID baru<br>2. Memperbarui laporan 1.5<br>3. Memperbarui README.md |
+| **Diandra Maharani**<br>NIM: 263140700111007 | @diandramaharani08 | 1. Merancang fungsi input dengan validasi<br>2. Memperbarui laporan 3.1<br>3. Mengambil screenshot terminal |
+| **Salwa Rezekiya Pribadi**<br>NIM: 263140701111003 | @salwarzkiyaa | 1. Merancang fitur create (tambah reservasi)<br>2. Memperbarui `README.md`<br>3. Memperbarui laporan 3.2 |
+| **Yuvanez Arnavau Al Vannan**<br>NIM: 263140700111053 | @yuvanezarnavau | 1. Merancang fungsi pembuat ID baru<br>2. Memperbarui laporan 1.5<br>3. Memperbarui README.md |
 
 ## Tabel Pembagian Tugas Progress 4 (2 Desember 2026)
 
 | Nama & NIM | Akun GitHub | Tugas yang Dikerjakan |
 |---|---|---|
-| *Diandra Maharani*<br>NIM: 263140700111007 | @diandramaharani08 | 1. Merancang fitur read (membaca seluruh data reservasi)<br>2. Membuat flowchart fitur read<br>3. Memperbarui laporan 1.5 |
-| *Salwa Rezekiya Pribadi*<br>NIM: 263140701111003 | @salwarzkiyaa | 1. Memperbarui kode program case 1 case 2 pada menu utama<br>2. Memperbarui laporan 3.1<br>3. Memperbarui `README.md` |
-| *Yuvanez Arnavau Al Vannan*<br>NIM: 263140700111053 | @yuvanezarnavau | 1. Merancang fitur read (membaca salah satu detail reservasi)<br>2. Memperbarui laporan 3.2<br>3. Mengambil screenshot terminal |
+| **Diandra Maharani**<br>NIM: 263140700111007 | @diandramaharani08 | 1. Merancang fitur read (membaca seluruh data reservasi)<br>2. Memperbarui `README.md`<br>3. Memperbarui laporan 1.5 |
+| **Salwa Rezekiya Pribadi**<br>NIM: 263140701111003 | @salwarzkiyaa | 1. Memperbarui kode program case 1 case 2 pada menu utama<br>2. Memperbarui laporan 3.1<br>3. Memperbarui `README.md` |
+| **Yuvanez Arnavau Al Vannan**<br>NIM: 263140700111053 | @yuvanezarnavau | 1. Merancang fitur read (membaca salah satu detail reservasi)<br>2. Memperbarui laporan 3.2<br>3. Mengambil screenshot terminal |
+
+## Tabel Pembagian Tugas Progress 5 (4 Desember 2026)
+
+| Nama & NIM | Akun GitHub | Tugas yang Dikerjakan |
+|---|---|---|
+| **Diandra Maharani**<br>NIM: `263140700111007` | `@diandramaharani08` | 1. Merancang fitur update (ubah reservasi)<br>2. Memperbarui `README.md`<br>3. Memperbarui laporan 1.5 |
+| **Salwa Rezekiya Pribadi**<br>NIM: `263140701111003` | `@salwarzkiyaa` | 1. Membantu merancang fitur update<br>2. Memperbarui laporan 3.2<br>3. Mengambil screenshot terminal |
+| **Yuvanez Arnavau Al Vannan**<br>NIM: `263140700111053` | `@yuvanezarnavau` | 1. Merancang fitur delete (hapus reservasi)<br>2. Memperbarui laporan 3.1<br>3. Mengambil screenshot terminal |
