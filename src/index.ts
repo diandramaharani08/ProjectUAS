@@ -451,22 +451,15 @@ function hapusReservasi(): void {
         return;
     }
     const id: number = inputAngka("Masukkan ID reservasi yang akan dihapus (6 angka): ", ID_MIN, ID_MAX);
-    // Mencari posisi data di array memakai findIndex
+
+ // Mencari posisi data di array memakai findIndex
     const indeks: number = dataReservasi.findIndex((r) => r.id === id);
     if (indeks === 0) {
         console.log(Reservasi dengan ID ${id} tidak ditemukan.);
         return;
     }
 
-    // Meminta konfirmasi sebelum menghapus
-    const yakin: boolean = inputYT(`Yakin hapus reservasi atas nama ${dataReservasi[indeks].namaTamu}? (Y/T): `);
-    if (yakin) {
-        dataReservasi.splice(indeks, 1); // menghapus 1 data pada posisi indeks
-        console.log("Reservasi berhasil dihapus.");
-    } else {
-        console.log("Penghapusan dibatalkan.");
-    }
-}
+
 
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
