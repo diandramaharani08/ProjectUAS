@@ -364,6 +364,112 @@ function lihatDetail(): void {
     }
 }
 
+// UPDATE: mengubah data reservasi berdasarkan id
+function ubahReservasi(): void {
+    // Pesan khusus jika data masih kosong
+    if (dataReservasi.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+    const id: number = inputAngka("Masukkan ID reservasi yang akan diubah (6 angka): ", ID_MIN, ID_MAX);
+    // find mengembalikan objek asli, jadi perubahan langsung tersimpan di array
+    const data: Reservasi | undefined = dataReservasi.find((r) => r.id === id);
+    if (data === undefined) {
+        console.log(`Reservasi dengan ID ${id} tidak ditemukan.`);
+        return;
+    }
+
+    tampilkanNota(data);
+    let pilihanUbah: number;
+    // Menu ubah diulang sampai pengguna memilih 0 (selesai)
+    do {
+        console.log("\n--- Data yang ingin diubah ---");
+        console.log("1. Nama tamu");
+        console.log("2. Jumlah tamu");
+        console.log("3. Tipe kamar");
+        console.log("4. Fasilitas");
+        console.log("5. Jumlah hari menginap");
+        console.log("6. Paket makan");
+        console.log("7. Layanan tambahan");
+        console.log("8. Alat elektronik");
+        console.log("9. Metode pembayaran");
+        console.log("0. Selesai");
+        pilihanUbah = inputAngka("Pilih (0-9): ", 0, 9);
+        
+// Mengubah data sesuai pilihan
+        switch (pilihanUbah) {
+            case 1:
+                data.namaTamu = inputTeks("Nama tamu baru: ");
+                break;
+            case 2:
+                data.jumlahTamu = inputAngka("Jumlah tamu baru: ", 1, 20);
+                break;
+            case 3:
+                tampilkanPilihan("TIPE KAMAR (harga per malam)", DAFTAR_KAMAR);
+                data.kodeKamar = inputAngka("Tipe kamar baru (1-3): ", 1, 3);
+                break;
+            case 4:
+                tampilkanPilihan("FASILITAS", DAFTAR_FASILITAS);
+                data.kodeFasilitas = inputAngka("Fasilitas baru (1-3): ", 1, 3);
+                break;
+            case 5:
+                data.jumlahHari = inputAngka("Jumlah hari menginap baru: ", 1, 60);
+                break;
+            case 6:
+                tampilkanPilihan("PAKET MAKAN", DAFTAR_PAKET);
+                data.kodePaket = inputAngka("Paket baru (1-4): ", 1, 4);
+                break;
+            case 7:
+                tampilkanPilihan("LAYANAN TAMBAHAN", DAFTAR_LAYANAN);
+                data.kodeLayanan = inputAngka("Layanan baru (1-3): ", 1, 3);
+                break;
+            case 8:
+                data.bawaElektronik = inputYT("Membawa alat elektronik? (Y/T): ");
+                break;
+            case 9:
+                tampilkanPilihan("METODE PEMBAYARAN (biaya admin)", DAFTAR_BAYAR);
+                data.kodeBayar = inputAngka("Metode pembayaran baru (1-4): ", 1, 4);
+                break;
+            case 0:
+                console.log("Perubahan disimpan.");
+                break;
+            default: // Muncul jika pilihan tidak sesuai
+                console.log("Pilihan tidak tersedia!");
+                break;
+        }
+        } while (pilihanUbah !== 0); // ulangi selama belum memilih selesai
+
+    // Menampilkan nota terbaru setelah diubah (total dihitung ulang)
+    tampilkanNota(data);
+}
+
+// DELETE: menghapus reservasi berdasarkan id dengan konfirmasi
+function hapusReservasi(): void {
+    // Pesan khusus jika data masih kosong
+    if (dataReservasi.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+    const id: number = inputAngka("Masukkan ID reservasi yang akan dihapus (6 angka): ", ID_MIN, ID_MAX);
+
+ // Mencari posisi data di array memakai findIndex
+    const indeks: number = dataReservasi.findIndex((r) => r.id === id);
+    if (indeks === -1) {
+        console.log(`Reservasi dengan ID ${id} tidak ditemukan.`);
+        return;
+    }
+
+ // Meminta konfirmasi sebelum menghapus
+    const yakin: boolean = inputYT(`Yakin hapus reservasi atas nama ${dataReservasi[indeks].namaTamu}? (Y/T): `);
+    if (yakin) {
+        dataReservasi.splice(indeks, 1); // menghapus 1 data pada posisi indeks
+        console.log("Reservasi berhasil dihapus.");
+    } else {
+        console.log("Penghapusan dibatalkan.");
+    }
+}
+
+
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
 function main(): void {
@@ -384,10 +490,10 @@ function main(): void {
                 lihatDetail();
                 break;
             case "4":
-                console.log("Fitur ubah reservasi belum tersedia.");
+                ubahReservasi();
                 break;
             case "5":
-                console.log("Fitur hapus reservasi belum tersedia.");
+                hapusReservasi();
                 break;
             case "6":
                 console.log("Fitur cari reservasi belum tersedia.");
