@@ -378,6 +378,28 @@ function ubahReservasi(): void {
         console.log(`Reservasi dengan ID ${id} tidak ditemukan.`);
         return;
     }
+
+    tampilkanNota(data);
+    let pilihanUbah: number;
+    // Menu ubah diulang sampai pengguna memilih 0 (selesai)
+    do {
+        console.log("\n--- Data yang ingin diubah ---");
+        console.log("1. Nama tamu");
+        console.log("2. Jumlah tamu");
+        console.log("3. Tipe kamar");
+        console.log("4. Fasilitas");
+        console.log("5. Jumlah hari menginap");
+        console.log("6. Paket makan");
+        console.log("7. Layanan tambahan");
+        console.log("8. Alat elektronik");
+        console.log("9. Metode pembayaran");
+        console.log("0. Selesai");
+        pilihanUbah = inputAngka("Pilih (0-9): ", 0, 9);
+        
+        } while (pilihanUbah !== 0); // ulangi selama belum memilih selesai
+
+    // Menampilkan nota terbaru setelah diubah (total dihitung ulang)
+    tampilkanNota(data);
 }
 
 // Program utama (kerangka menu)
