@@ -364,6 +364,22 @@ function lihatDetail(): void {
     }
 }
 
+// UPDATE: mengubah data reservasi berdasarkan id
+function ubahReservasi(): void {
+    // Pesan khusus jika data masih kosong
+    if (dataReservasi.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+    const id: number = inputAngka("Masukkan ID reservasi yang akan diubah (6 angka): ", ID_MIN, ID_MAX);
+    // find mengembalikan objek asli, jadi perubahan langsung tersimpan di array
+    const data: Reservasi | undefined = dataReservasi.find((r) => r.id === id);
+    if (data === undefined) {
+        console.log(`Reservasi dengan ID ${id} tidak ditemukan.`);
+        return;
+    }
+}
+
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
 function main(): void {
