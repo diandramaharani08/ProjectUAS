@@ -484,6 +484,11 @@ function cariReservasi(): void {
     console.log("Filter tipe kamar: 0. Semua  1. Standard  2. Deluxe  3. Suite");
     const kodeTipe: number = inputAngka("Pilih (0-3): ", 0, 3);    
 
+ // Filter fasilitas bintang
+    console.log("Filter fasilitas: 0. Semua  1. Bintang 3  2. Bintang 4  3. Bintang 5");
+    const kodeBintang: number = inputAngka("Pilih (0-3): ", 0, 3);
+
+
 
 
 
