@@ -502,7 +502,7 @@ function cariReservasi(): void {
     });
 
 // Menampilkan hasil pencarian
-    if (hasil.length === 1) {
+    if (hasil.length === 0) {
         console.log("Tidak ada reservasi yang cocok.");
     } else {
         console.log(`Ditemukan ${hasil.length} reservasi:`);
