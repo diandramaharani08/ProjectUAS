@@ -491,7 +491,15 @@ function cariReservasi(): void {
  // Filter batas maksimal total bayar
     const maksHarga: number = inputAngka("Batas maksimal total bayar (0 = tanpa batas): ", 0, 1000000000);
 
-
+// Menyaring data memakai filter (pencarian tidak sensitif huruf besar/kecil)
+    const hasil: Reservasi[] = dataReservasi.filter((r) => {
+        const rincian: Rincian = hitungRincian(r);
+        const cocokNama: boolean = r.namaTamu.toLowerCase().includes(kataKunci);
+        const cocokTipe: boolean = kodeTipe === 0 || r.kodeKamar === kodeTipe;
+        const cocokBintang: boolean = kodeBintang === 0 || r.kodeFasilitas === kodeBintang;
+        const cocokHarga: boolean = maksHarga === 0 || rincian.totalBayar <= maksHarga;
+        return cocokNama && cocokTipe && cocokBintang && cocokHarga;
+    });
 
 
 
