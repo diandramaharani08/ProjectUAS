@@ -477,7 +477,8 @@ function cariReservasi(): void {
     }
     console.log("\n===== CARI RESERVASI =====");
 
-    
+ // Kata kunci boleh kosong agar bisa mencari dengan filter saja
+    const kataKunci: string = (tanya("Kata kunci nama tamu (kosongkan untuk semua): ")).toLowerCase();    
 
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
