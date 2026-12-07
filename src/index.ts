@@ -9,11 +9,11 @@ const tanya = (pertanyaan: string): string => {
 // Struktur data dan tipe data untuk satu reservasi tamu
 interface Reservasi {
     id: number;              // id unik yang didapat tamu
-    namaTamu: string;        
-    jumlahTamu: number;      
+    namaTamu: string;        // nama tamu yang memesan kamar
+    jumlahTamu: number;      // jumlah tamu yang menginap
     kodeKamar: number;       // kode tipe kamar yang dipilih (1-3)
     kodeFasilitas: number;   // kode fasilitas bintang yang dipilih (1-3)
-    jumlahHari: number;   
+    jumlahHari: number;      // jumlah hari menginap
     kodePaket: number;       // kode paket makan (1-4)
     kodeLayanan: number;     // kode layanan tambahan (1-3)
     bawaElektronik: boolean; // true jika tamu membawa alat elektronik
@@ -29,9 +29,9 @@ interface Pilihan {
 
 // Struktur data untuk hasil perhitungan biaya reservasi
 interface Rincian {
-    tipeKamar: string;  
+    tipeKamar: string;  // nama tipe kamar yang dipilih
     hargaKamar: number; // harga sebelum diskon
-    diskon: number;     
+    diskon: number;     // presentase diskon 
     potongan: number;   // potongan khusus kartu debit
     admin: number;      // biaya admin metode pembayaran
     totalBayar: number; // total yang harus dibayar
@@ -394,9 +394,9 @@ function ubahReservasi(): void {
         console.log("8. Alat elektronik");
         console.log("9. Metode pembayaran");
         console.log("0. Selesai");
-        pilihanUbah = inputAngka("Pilih (0-9): ", 0, 9);
-        
-// Mengubah data sesuai pilihan
+                pilihanUbah = inputAngka("Pilih (0-9): ", 0, 9);
+
+     // Mengubah data sesuai pilihan
         switch (pilihanUbah) {
             case 1:
                 data.namaTamu = inputTeks("Nama tamu baru: ");
@@ -437,7 +437,7 @@ function ubahReservasi(): void {
                 console.log("Pilihan tidak tersedia!");
                 break;
         }
-        } while (pilihanUbah !== 0); // ulangi selama belum memilih selesai
+      } while (pilihanUbah !== 0); // ulangi selama belum memilih selesai
 
     // Menampilkan nota terbaru setelah diubah (total dihitung ulang)
     tampilkanNota(data);
@@ -479,10 +479,10 @@ function main(): void {
         const pilihan: string = tanya("Pilih menu (0-6): ");
         // Menjalankan fitur sesuai pilihan menu
         switch (pilihan) {
-             case "1":
+            case "1":
                 tambahReservasi();
                 break;
-           case "2":
+            case "2":
                 console.log("\n===== DAFTAR SEMUA RESERVASI =====");
                 tampilkanTabel(dataReservasi);
                 break;
@@ -505,6 +505,7 @@ function main(): void {
             default: // Muncul jika menu yang dimasukkan tidak valid
                 console.log("Menu tidak valid! Masukkan angka 0 sampai 6.");
                 break;
+        
         }
     }
 }
