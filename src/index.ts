@@ -488,6 +488,9 @@ function cariReservasi(): void {
     console.log("Filter fasilitas: 0. Semua  1. Bintang 3  2. Bintang 4  3. Bintang 5");
     const kodeBintang: number = inputAngka("Pilih (0-3): ", 0, 3);
 
+ // Filter batas maksimal total bayar
+    const maksHarga: number = inputAngka("Batas maksimal total bayar (0 = tanpa batas): ", 0, 1000000000);
+
 
 
 
