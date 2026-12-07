@@ -480,6 +480,13 @@ function cariReservasi(): void {
  // Kata kunci boleh kosong agar bisa mencari dengan filter saja
     const kataKunci: string = (tanya("Kata kunci nama tamu (kosongkan untuk semua): ")).toLowerCase();    
 
+ // Filter tipe kamar
+    console.log("Filter tipe kamar: 0. Semua  1. Standard  2. Deluxe  3. Suite");
+    const kodeTipe: number = inputAngka("Pilih (0-3): ", 0, 3);    
+
+
+
+
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
 function main(): void {
