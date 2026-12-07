@@ -9,11 +9,11 @@ const tanya = (pertanyaan: string): string => {
 // Struktur data dan tipe data untuk satu reservasi tamu
 interface Reservasi {
     id: number;              // id unik yang didapat tamu
-    namaTamu: string;        
-    jumlahTamu: number;      
+    namaTamu: string;        // nama tamu yang memesan kamar
+    jumlahTamu: number;      // jumlah tamu yang menginap
     kodeKamar: number;       // kode tipe kamar yang dipilih (1-3)
     kodeFasilitas: number;   // kode fasilitas bintang yang dipilih (1-3)
-    jumlahHari: number;   
+    jumlahHari: number;      // jumlah hari menginap
     kodePaket: number;       // kode paket makan (1-4)
     kodeLayanan: number;     // kode layanan tambahan (1-3)
     bawaElektronik: boolean; // true jika tamu membawa alat elektronik
@@ -29,9 +29,9 @@ interface Pilihan {
 
 // Struktur data untuk hasil perhitungan biaya reservasi
 interface Rincian {
-    tipeKamar: string;  
+    tipeKamar: string;  // nama tipe kamar yang dipilih
     hargaKamar: number; // harga sebelum diskon
-    diskon: number;     
+    diskon: number;     // presentase diskon 
     potongan: number;   // potongan khusus kartu debit
     admin: number;      // biaya admin metode pembayaran
     totalBayar: number; // total yang harus dibayar
@@ -394,9 +394,9 @@ function ubahReservasi(): void {
         console.log("8. Alat elektronik");
         console.log("9. Metode pembayaran");
         console.log("0. Selesai");
-        pilihanUbah = inputAngka("Pilih (0-9): ", 0, 9);
-        
-// Mengubah data sesuai pilihan
+                pilihanUbah = inputAngka("Pilih (0-9): ", 0, 9);
+
+     // Mengubah data sesuai pilihan
         switch (pilihanUbah) {
             case 1:
                 data.namaTamu = inputTeks("Nama tamu baru: ");
@@ -437,7 +437,7 @@ function ubahReservasi(): void {
                 console.log("Pilihan tidak tersedia!");
                 break;
         }
-        } while (pilihanUbah !== 0); // ulangi selama belum memilih selesai
+      } while (pilihanUbah !== 0); // ulangi selama belum memilih selesai
 
     // Menampilkan nota terbaru setelah diubah (total dihitung ulang)
     tampilkanNota(data);
@@ -468,6 +468,47 @@ function hapusReservasi(): void {
         console.log("Penghapusan dibatalkan.");
     }
 }
+// SEARCH: mencari reservasi berdasarkan kata kunci nama + filter tipe kamar, fasilitas, dan harga
+function cariReservasi(): void {
+    // Pesan khusus jika data masih kosong
+    if (dataReservasi.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+    console.log("\n===== CARI RESERVASI =====");
+
+ // Kata kunci boleh kosong agar bisa mencari dengan filter saja
+    const kataKunci: string = (tanya("Kata kunci nama tamu (kosongkan untuk semua): ")).toLowerCase();    
+
+ // Filter tipe kamar
+    console.log("Filter tipe kamar: 0. Semua  1. Standard  2. Deluxe  3. Suite");
+    const kodeTipe: number = inputAngka("Pilih (0-3): ", 0, 3);    
+
+ // Filter fasilitas bintang
+    console.log("Filter fasilitas: 0. Semua  1. Bintang 3  2. Bintang 4  3. Bintang 5");
+    const kodeBintang: number = inputAngka("Pilih (0-3): ", 0, 3);
+
+ // Filter batas maksimal total bayar
+    const maksHarga: number = inputAngka("Batas maksimal total bayar (0 = tanpa batas): ", 0, 1000000000);
+
+// Menyaring data memakai filter (pencarian tidak sensitif huruf besar/kecil)
+    const hasil: Reservasi[] = dataReservasi.filter((r) => {
+        const rincian: Rincian = hitungRincian(r);
+        const cocokNama: boolean = r.namaTamu.toLowerCase().includes(kataKunci);
+        const cocokTipe: boolean = kodeTipe === 0 || r.kodeKamar === kodeTipe;
+        const cocokBintang: boolean = kodeBintang === 0 || r.kodeFasilitas === kodeBintang;
+        const cocokHarga: boolean = maksHarga === 0 || rincian.totalBayar <= maksHarga;
+        return cocokNama && cocokTipe && cocokBintang && cocokHarga;
+    });
+
+// Menampilkan hasil pencarian
+    if (hasil.length === 0) {
+        console.log("Tidak ada reservasi yang cocok.");
+    } else {
+        console.log(`Ditemukan ${hasil.length} reservasi:`);
+        tampilkanTabel(hasil);
+    }
+}    
 
 
 // Program utama (kerangka menu)
@@ -479,10 +520,10 @@ function main(): void {
         const pilihan: string = tanya("Pilih menu (0-6): ");
         // Menjalankan fitur sesuai pilihan menu
         switch (pilihan) {
-             case "1":
+            case "1":
                 tambahReservasi();
                 break;
-           case "2":
+            case "2":
                 console.log("\n===== DAFTAR SEMUA RESERVASI =====");
                 tampilkanTabel(dataReservasi);
                 break;
@@ -496,7 +537,7 @@ function main(): void {
                 hapusReservasi();
                 break;
             case "6":
-                console.log("Fitur cari reservasi belum tersedia.");
+                cariReservasi();
                 break;
             case "0":
                 berjalan = false; // menghentikan perulangan menu
@@ -505,6 +546,7 @@ function main(): void {
             default: // Muncul jika menu yang dimasukkan tidak valid
                 console.log("Menu tidak valid! Masukkan angka 0 sampai 6.");
                 break;
+        
         }
     }
 }
