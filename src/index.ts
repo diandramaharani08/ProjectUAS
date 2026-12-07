@@ -501,6 +501,14 @@ function cariReservasi(): void {
         return cocokNama && cocokTipe && cocokBintang && cocokHarga;
     });
 
+// Menampilkan hasil pencarian
+    if (hasil.length === 1) {
+        console.log("Tidak ada reservasi yang cocok.");
+    } else {
+        console.log(Ditemukan ${hasil.length} reservasi:);
+        tampilkanTabel(hasil);
+    }
+}    
 
 
 // Program utama (kerangka menu)
