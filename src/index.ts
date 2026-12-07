@@ -468,6 +468,47 @@ function hapusReservasi(): void {
         console.log("Penghapusan dibatalkan.");
     }
 }
+// SEARCH: mencari reservasi berdasarkan kata kunci nama + filter tipe kamar, fasilitas, dan harga
+function cariReservasi(): void {
+    // Pesan khusus jika data masih kosong
+    if (dataReservasi.length === 0) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+    console.log("\n===== CARI RESERVASI =====");
+
+ // Kata kunci boleh kosong agar bisa mencari dengan filter saja
+    const kataKunci: string = (tanya("Kata kunci nama tamu (kosongkan untuk semua): ")).toLowerCase();    
+
+ // Filter tipe kamar
+    console.log("Filter tipe kamar: 0. Semua  1. Standard  2. Deluxe  3. Suite");
+    const kodeTipe: number = inputAngka("Pilih (0-3): ", 0, 3);    
+
+ // Filter fasilitas bintang
+    console.log("Filter fasilitas: 0. Semua  1. Bintang 3  2. Bintang 4  3. Bintang 5");
+    const kodeBintang: number = inputAngka("Pilih (0-3): ", 0, 3);
+
+ // Filter batas maksimal total bayar
+    const maksHarga: number = inputAngka("Batas maksimal total bayar (0 = tanpa batas): ", 0, 1000000000);
+
+// Menyaring data memakai filter (pencarian tidak sensitif huruf besar/kecil)
+    const hasil: Reservasi[] = dataReservasi.filter((r) => {
+        const rincian: Rincian = hitungRincian(r);
+        const cocokNama: boolean = r.namaTamu.toLowerCase().includes(kataKunci);
+        const cocokTipe: boolean = kodeTipe === 0 || r.kodeKamar === kodeTipe;
+        const cocokBintang: boolean = kodeBintang === 0 || r.kodeFasilitas === kodeBintang;
+        const cocokHarga: boolean = maksHarga === 0 || rincian.totalBayar <= maksHarga;
+        return cocokNama && cocokTipe && cocokBintang && cocokHarga;
+    });
+
+// Menampilkan hasil pencarian
+    if (hasil.length === 1) {
+        console.log("Tidak ada reservasi yang cocok.");
+    } else {
+        console.log(`Ditemukan ${hasil.length} reservasi:`);
+        tampilkanTabel(hasil);
+    }
+}    
 
 
 // Program utama (kerangka menu)
