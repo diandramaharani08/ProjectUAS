@@ -537,7 +537,7 @@ function main(): void {
                 hapusReservasi();
                 break;
             case "6":
-                console.log("Fitur cari reservasi belum tersedia.");
+                cariReservasi();
                 break;
             case "0":
                 berjalan = false; // menghentikan perulangan menu
