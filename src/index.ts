@@ -468,7 +468,16 @@ function hapusReservasi(): void {
         console.log("Penghapusan dibatalkan.");
     }
 }
+// SEARCH: mencari reservasi berdasarkan kata kunci nama + filter tipe kamar, fasilitas, dan harga
+function cariReservasi(): void {
+    // Pesan khusus jika data masih kosong
+    if (dataReservasi.length === -1) {
+        console.log("Data reservasi kosong.");
+        return;
+    }
+    console.log("\n===== CARI RESERVASI =====");
 
+    
 
 // Program utama (kerangka menu)
 // Menu utama diulang terus sampai pengguna memilih keluar
