@@ -25,6 +25,23 @@ Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung
 | 6 | Cari reservasi (Search) | Kata kunci nama (tidak sensitif huruf besar/kecil) + filter tipe kamar, fasilitas, dan batas harga |
 | 0 | Keluar | Menghentikan program |
 
+## Cara Instal dan Menjalankan
+
+1. Pastikan **Node.js** sudah terpasang.
+2. Clone repository:
+   ```bash
+   git clone https://github.com/diandramaharani08/ProjectUAS.git
+   cd ProjectUAS
+   ```
+3. Instal dependensi:
+   ```bash
+   npm install
+   ```
+4. Jalankan program (di terminal)
+   ```bash
+   npx ts-node src/index.ts
+   ```
+
 ## Daftar Anggota Kelompok
 
 | No. | Nama Lengkap Mahasiswa | NIM | Akun GitHub |
