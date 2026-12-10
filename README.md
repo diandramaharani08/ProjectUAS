@@ -100,10 +100,10 @@ Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung
 | **Salwa Rezekiya Pribadi**<br>NIM: 263140701111003 | @salwarzkiyaa | 1. Memperbarui README.md<br>2. Memperbarui laporan 3.2<br>3. Memperbaiki kode fitur search |
 | **Yuvanez Arnavau Al Vannan**<br>NIM: 263140700111053 | @yuvanezarnavau | 1. Merancang fitur search<br>2. Memperbarui laporan 1.5<br>3. Memperbarui README.md |
 
-### Pembagian Tugas Progress 7
+### Pembagian Tugas Progress 7 (10 Desember 2026)
 
 | Nama & NIM | Akun GitHub | Tugas yang Dikerjakan |
-|10|12|2026|
+|---|---|---|
 | Diandra Maharani<br>`263140700111007` | [@diandramaharani08](https://github.com/diandramaharani08) | 1. Memperbarui README.md dengan menambahkan file screenshot dan instruksi cara instal<br>2. Melakukan pengujian program final |
 | Salwa Rezekiya Pribadi<br>`263140701111003` | [@salwarzkiyaa](https://github.com/salwarzkiyaa) | 1. Memperbarui README.md pada bagian pembagian tugas Progress 7<br>2. Melakukan pengujian program final |
 | Yuvanez Arnavau Al Vannan<br>`263140700111053` | [@yuvanezarnavau](https://github.com/yuvanezarnavau) | 1. Memperbarui README.md dengan menambahkan daftar fitur program<br>2. Melakukan pengujian program final |
