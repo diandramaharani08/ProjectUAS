@@ -12,17 +12,6 @@
 ## Penjelasan Program "Sistem Pemesanan Kamar Hotel"
 
 Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung total biaya yang harus dibayar oleh tamu. Pengguna sistem ini adalah petugas resepsionis hotel yang bertugas memasukkan data pemesanan tamu.
-## Daftar Fitur
-
-| No | Fitur | Keterangan |
-|---|---|---|
-| 1 | Tambah reservasi (Create) | Input data tamu dengan validasi, ID unik 6 angka dibuat otomatis, nota langsung tampil |
-| 2 | Lihat semua reservasi (Read) | Tabel rapi beserta jumlah data, total, dan rata-rata pendapatan |
-| 3 | Lihat detail reservasi (Read) | Nota lengkap berdasarkan ID |
-| 4 | Ubah reservasi (Update) | Ubah data berdasarkan ID, total dihitung ulang |
-| 5 | Hapus reservasi (Delete) | Hapus berdasarkan ID dengan konfirmasi (Y/T) |
-| 6 | Cari reservasi (Search) | Kata kunci nama (tidak sensitif huruf besar/kecil) + filter tipe kamar, fasilitas, dan batas harga |
-| 0 | Keluar | Menghentikan program |
 
 ## Daftar Fitur
 
