@@ -108,6 +108,8 @@ Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung
 | Salwa Rezekiya Pribadi<br>`263140701111003` | [@salwarzkiyaa](https://github.com/salwarzkiyaa) | 1. Memperbarui README.md pada bagian pembagian tugas Progress 7<br>2. Melakukan pengujian program final |
 | Yuvanez Arnavau Al Vannan<br>`263140700111053` | [@yuvanezarnavau](https://github.com/yuvanezarnavau) | 1. Memperbarui README.md dengan menambahkan daftar fitur program<br>2. Melakukan pengujian program final |
 
+### Daftar screenshots fitur yang dijalankan di terminal
+
 | Fitur | Tampilan |
 |---|---|
 | Menu utama | ![Menu utama](docs/screenshots/menuUtama.png) |
