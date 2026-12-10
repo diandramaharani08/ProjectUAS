@@ -12,6 +12,7 @@
 ## Penjelasan Program "Sistem Pemesanan Kamar Hotel"
 
 Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung total biaya yang harus dibayar oleh tamu. Pengguna sistem ini adalah petugas resepsionis hotel yang bertugas memasukkan data pemesanan tamu.
+
 ## Daftar Fitur
 
 | No | Fitur | Keterangan |
@@ -81,3 +82,12 @@ Program ini dibuat untuk membantu proses pemesanan kamar hotel dengan menghitung
 | **Diandra Maharani**<br>NIM: 263140700111007 | @diandramaharani08 | 1. Memperbaiki kode fitur search<br>2. Memperbarui laporan 3.1<br>3. Mengambil screenshot terminal<br>4. Memperbarui README.md |
 | **Salwa Rezekiya Pribadi**<br>NIM: 263140701111003 | @salwarzkiyaa | 1. Memperbarui README.md<br>2. Memperbarui laporan 3.2<br>3. Memperbaiki kode fitur search |
 | **Yuvanez Arnavau Al Vannan**<br>NIM: 263140700111053 | @yuvanezarnavau | 1. Merancang fitur search<br>2. Memperbarui laporan 1.5<br>3. Memperbarui README.md |
+
+| Fitur | Tampilan |
+|---|---|
+| Menu utama | ![Menu utama](docs/screenshots/menuUtama.png) |
+| Tambah reservasi | ![Tambah 1](docs/screenshots/create1.png) ![Tambah 2](docs/screenshots/create2.png) ![Tambah 3](docs/screenshots/create3.png) |
+| Lihat semua / detail | ![Lihat 1](docs/screenshots/read1.png) ![Lihat 2](docs/screenshots/read2.png) |
+| Ubah reservasi | ![Ubah 1](docs/screenshots/update1.png) ![Ubah 2](docs/screenshots/update2.png) ![Ubah 3](docs/screenshots/update3.png) |
+| Hapus reservasi | ![Hapus](docs/screenshots/delete.png) |
+| Cari reservasi | ![Cari](docs/screenshots/search.png) |
